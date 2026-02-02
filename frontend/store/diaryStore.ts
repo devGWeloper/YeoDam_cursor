@@ -7,6 +7,7 @@ interface DiaryState {
   conversations: Conversation[]
   isLoading: boolean
   isAIResponding: boolean
+  aiError: boolean  // AI 응답 실패 상태
   
   setCurrentDiary: (diary: Diary | null) => void
   setDiaries: (diaries: Diary[]) => void
@@ -16,6 +17,7 @@ interface DiaryState {
   addConversation: (conversation: Conversation) => void
   setLoading: (loading: boolean) => void
   setAIResponding: (responding: boolean) => void
+  setAIError: (error: boolean) => void
   reset: () => void
 }
 
@@ -25,6 +27,7 @@ export const useDiaryStore = create<DiaryState>((set) => ({
   conversations: [],
   isLoading: false,
   isAIResponding: false,
+  aiError: false,
 
   setCurrentDiary: (currentDiary) => set({ currentDiary }),
   setDiaries: (diaries) => set({ diaries }),
@@ -50,10 +53,12 @@ export const useDiaryStore = create<DiaryState>((set) => ({
     })),
   setLoading: (isLoading) => set({ isLoading }),
   setAIResponding: (isAIResponding) => set({ isAIResponding }),
+  setAIError: (aiError) => set({ aiError }),
   reset: () =>
     set({
       currentDiary: null,
       conversations: [],
       isAIResponding: false,
+      aiError: false,
     }),
 }))

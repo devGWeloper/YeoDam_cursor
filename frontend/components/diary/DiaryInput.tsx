@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Diary } from '@/types/database'
 import { Textarea } from '@/components/ui/textarea'
 import { aiAPI } from '@/lib/api'
+import { useDiaryStore } from '@/store/diaryStore'
 
 interface DiaryInputProps {
   onSubmit: (diary: Diary) => void
@@ -17,6 +18,7 @@ export default function DiaryInput({ onSubmit, userId }: DiaryInputProps) {
   const [isFocused, setIsFocused] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const supabase = createClient()
+  const { setAIResponding, setAIError } = useDiaryStore()
 
   useEffect(() => {
     // 자동 포커스
@@ -29,6 +31,7 @@ export default function DiaryInput({ onSubmit, userId }: DiaryInputProps) {
     if (!content.trim() || isSubmitting) return
 
     setIsSubmitting(true)
+    setAIError(false)
 
     try {
       // 1. 일기 저장
@@ -48,6 +51,7 @@ export default function DiaryInput({ onSubmit, userId }: DiaryInputProps) {
       setContent('')
 
       // 2. AI 응답 요청 (백그라운드)
+      setAIResponding(true)
       const { data: { session } } = await supabase.auth.getSession()
       if (session?.access_token) {
         try {
@@ -68,13 +72,22 @@ export default function DiaryInput({ onSubmit, userId }: DiaryInputProps) {
 
           // 4. UI 업데이트
           onSubmit({ ...diary, ai_response: aiResponse })
+          setAIError(false)
         } catch (aiError) {
           console.error('AI 응답 오류:', aiError)
+          setAIError(true)
           // AI 응답 실패해도 일기는 저장됨
+        } finally {
+          setAIResponding(false)
         }
+      } else {
+        setAIResponding(false)
+        setAIError(true)
       }
     } catch (error) {
       console.error('일기 저장 오류:', error)
+      setAIResponding(false)
+      setAIError(true)
     } finally {
       setIsSubmitting(false)
     }

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: YeoDam AI 일기 서비스\n\n- Next.js 15 프론트엔드 \\(TypeScript, Tailwind CSS\\)\n- FastAPI 백엔드 \\(Groq AI 연동\\)\n- Supabase 데이터베이스 스키마\n- PWA 지원\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

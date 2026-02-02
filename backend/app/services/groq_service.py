@@ -17,7 +17,7 @@ from app.prompts.templates import (
 class GroqService:
     def __init__(self, api_key: str):
         self.client = Groq(api_key=api_key)
-        self.model = "llama-3.1-70b-versatile"  # 또는 "mixtral-8x7b-32768"
+        self.model = "openai/gpt-oss-20b"  # 빠르고 저렴한 모델
 
     def _call_groq(self, prompt: str, max_tokens: int = 1024) -> str:
         """Groq API 호출"""
